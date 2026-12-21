@@ -84,12 +84,12 @@ describe('옵션과 안내', () => {
 
   it('미확인 제외 때문에 빠진 혜택은 확인 필요로 알려준다', () => {
     const { needsCheck } = findBestPayments([alcohol(8000)], testWallet(), rules, { today });
-    expect(needsCheck).toContain('토스 CU 적립: 주류 제외 여부');
+    expect(needsCheck).toContain('토스: 주류 제외 여부');
   });
 
   it('확인되면 중복될 수 있는 조합은 안내만 한다', () => {
     const result = findBestPayments([regular(5000)], testWallet(), rules, { today });
-    expect(result.potential).toContain('토스 CU 적립 + T멤버십');
+    expect(result.potential).toContain('토스 + T멤버십');
     expect(result.plans[0].total).toBe(1000);
   });
 
