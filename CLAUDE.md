@@ -45,5 +45,5 @@ Node 버전은 `.nvmrc`를 따른다.
 
 ## TODO (4단계)
 
-- [ ] `schema/`에 Zod 규칙 스키마 작성 (SPEC 5장), `validate:data`에 연결
-- [ ] `stacksWith` 양방향 검사: 한쪽 규칙에만 있으면 실패 (SPEC 6장)
+- [x] `schema/`에 Zod 규칙 스키마 작성 (SPEC 5장), `validate:data`에 연결
+- [x] `stacksWith` 양방향 검사: 한쪽 규칙에만 있으면 실패 (SPEC 6장)

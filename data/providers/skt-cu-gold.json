@@ -1,0 +1,38 @@
+{
+  "id": "skt-cu-gold",
+  "name": "T멤버십",
+  "provider": "skt",
+  "group": "membership",
+  "store": {
+    "brand": "cu"
+  },
+  "requires": {
+    "grade": ["VIP", "GOLD"],
+    "variant": "discount",
+    "minAmount": 1000
+  },
+  "excludes": ["event", "alcohol"],
+  "excludeNotes": "담배 등",
+  "effect": {
+    "type": "per_unit",
+    "unit": 1000,
+    "amount": 100,
+    "as": "instant"
+  },
+  "limits": {
+    "perDay": 1,
+    "maxPerDay": 20000,
+    "maxTotal": null,
+    "periodDays": null
+  },
+  "stacksWith": ["gg-local-currency", "kakaopay-gooddeal"],
+  "valid": {
+    "from": null,
+    "to": null
+  },
+  "rounding": "floor",
+  "status": "confirmed",
+  "sources": ["https://sktmembership.tworld.co.kr/mps/pc-bff/benefitbrand/detail.do?brandId=146"],
+  "verifiedAt": "2026-12-21",
+  "unverified": ["할인형/적립형 여부", "1,000원 단위 버림 여부"]
+}

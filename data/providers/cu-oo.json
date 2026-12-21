@@ -1,0 +1,45 @@
+{
+  "id": "cu-oo",
+  "name": "오!오!혜택",
+  "provider": "cu",
+  "group": "payment",
+  "store": {
+    "brand": "cu"
+  },
+  "requires": {
+    "activation": true,
+    "singleTender": true
+  },
+  "excludes": ["alcohol"],
+  "excludeNotes": "담배·쓰레기봉투 등",
+  "effect": [
+    {
+      "type": "percent",
+      "rate": 0.05,
+      "as": "instant"
+    },
+    {
+      "type": "percent",
+      "rate": 0.05,
+      "base": "afterInstant",
+      "as": "accrual",
+      "point": "cu-point"
+    }
+  ],
+  "limits": {
+    "perDay": 1,
+    "maxPerDay": null,
+    "maxTotal": null,
+    "periodDays": null
+  },
+  "stacksWith": [],
+  "valid": {
+    "from": null,
+    "to": null
+  },
+  "rounding": "floor",
+  "status": "reported",
+  "sources": ["https://www.newswell.co.kr/news/articleView.html?idxno=19491"],
+  "verifiedAt": "2026-12-21",
+  "unverified": ["1+1 적용 여부", "5,000원 한도", "종료일", "적립 기준금액"]
+}

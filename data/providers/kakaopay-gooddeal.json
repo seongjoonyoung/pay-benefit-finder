@@ -1,0 +1,37 @@
+{
+  "id": "kakaopay-gooddeal",
+  "name": "카카오페이 굿딜",
+  "provider": "kakaopay",
+  "group": "payment",
+  "store": {
+    "brand": "cu"
+  },
+  "requires": {
+    "eligibility": true
+  },
+  "excludes": [],
+  "excludeNotes": "담배",
+  "effect": {
+    "type": "percent",
+    "rate": 0.06,
+    "as": "instant",
+    "base": "afterInstant"
+  },
+  "limits": {
+    "perDay": null,
+    "maxPerDay": null,
+    "maxTotal": null,
+    "periodDays": null
+  },
+  "stacksWith": ["skt-cu-gold"],
+  "stacksUnverified": ["cu-oo"],
+  "valid": {
+    "from": null,
+    "to": null
+  },
+  "rounding": "floor",
+  "status": "reported",
+  "sources": [],
+  "verifiedAt": "2026-12-21",
+  "unverified": ["주류 적용 여부", "담배 외 제외 상품", "T멤버십과 함께 쓸 때 할인 기준금액"]
+}
