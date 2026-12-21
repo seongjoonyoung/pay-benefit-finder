@@ -1,0 +1,7 @@
+{
+  "tMembership": { "grade": "SILVER", "type": "accrual", "usedToday": false },
+  "oo": { "activated": false, "usedToday": false },
+  "localCurrency": { "region": "예시시", "incentiveRate": 0.05 },
+  "toss": { "startDate": "2000-01-01", "usedToday": false, "accumulated": 0 },
+  "studentGoodDeal": false
+}
