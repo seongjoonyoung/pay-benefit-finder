@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { ruleSchema } from '../schema/rule';
 import { validateRuleSet } from '../schema/ruleset';
+import { loadRules } from './helpers/loadRules';
 
 const base = {
   id: 'skt-cu-gold',
@@ -84,5 +85,11 @@ describe('validateRuleSet', () => {
     ['같은 그룹끼리 stacksWith', [parse(base), parse({ ...local, group: 'membership' as const })]],
   ])('%s는 실패한다', (_name, rules) => {
     expect(validateRuleSet(rules).length).toBeGreaterThan(0);
+  });
+
+  it('data/providers의 규칙은 모두 통과한다', () => {
+    const rules = loadRules();
+    expect(rules).toHaveLength(5);
+    expect(validateRuleSet(rules)).toEqual([]);
   });
 });

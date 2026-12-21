@@ -1,0 +1,42 @@
+{
+  "id": "toss-cu",
+  "name": "토스 CU 적립",
+  "provider": "toss",
+  "group": "payment",
+  "store": {
+    "brand": "cu"
+  },
+  "requires": {
+    "eligibility": true
+  },
+  "excludes": [
+    {
+      "category": "alcohol",
+      "status": "unverified"
+    }
+  ],
+  "excludeNotes": "담배 등(추정)",
+  "effect": {
+    "type": "percent",
+    "rate": 0.2,
+    "as": "accrual",
+    "point": "toss-point"
+  },
+  "limits": {
+    "perDay": 1,
+    "maxPerDay": 2000,
+    "maxTotal": 60000,
+    "periodDays": 30
+  },
+  "stacksWith": [],
+  "stacksUnverified": ["skt-cu-gold"],
+  "valid": {
+    "from": null,
+    "to": null
+  },
+  "rounding": "floor",
+  "status": "reported",
+  "sources": ["http://www.enewstoday.co.kr/news/articleView.html?idxno=2484235"],
+  "verifiedAt": "2026-12-21",
+  "unverified": ["1+1 적용 여부", "T멤버십 중복 여부", "종료일"]
+}
