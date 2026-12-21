@@ -28,7 +28,17 @@ function Notes({ title, items }: { title: string; items: string[] }) {
   );
 }
 
-function PlanCard({ title, plan, rules }: { title: string; plan: Plan; rules: Rule[] }) {
+function PlanCard({
+  title,
+  plan,
+  rules,
+  onPay,
+}: {
+  title: string;
+  plan: Plan;
+  rules: Rule[];
+  onPay: (plan: Plan) => void;
+}) {
   const key = (payment: Payment, index: number) => `${index}-${payment.ruleIds.join('+')}`;
   return (
     <Section title={title}>
@@ -54,6 +64,14 @@ function PlanCard({ title, plan, rules }: { title: string; plan: Plan; rules: Ru
       {plan.dailyNotices.map((notice) => (
         <p key={notice}>{notice}</p>
       ))}
+      <button
+        type="button"
+        className="pay"
+        aria-label={`${title} 방법으로 결제함`}
+        onClick={() => onPay(plan)}
+      >
+        이 방법으로 결제함
+      </button>
     </Section>
   );
 }
@@ -63,9 +81,10 @@ interface Props {
   wallet: Wallet;
   lines: CartLine[];
   today: string;
+  onPay: (plan: Plan) => void;
 }
 
-export function ResultView({ rules, wallet, lines, today }: Props) {
+export function ResultView({ rules, wallet, lines, today, onPay }: Props) {
   const result = useMemo(
     () => (lines.length > 0 ? findBestPayments(lines, wallet, rules, { today }) : null),
     [rules, wallet, lines, today],
@@ -82,7 +101,7 @@ export function ResultView({ rules, wallet, lines, today }: Props) {
     <>
       {used.length === 0 && <p>받을 수 있는 혜택이 없어요. 지갑 설정을 확인하세요.</p>}
       {result.plans.map((plan, index) => (
-        <PlanCard key={index} title={`${index + 1}순위`} plan={plan} rules={rules} />
+        <PlanCard key={index} title={`${index + 1}순위`} plan={plan} rules={rules} onPay={onPay} />
       ))}
       <Notes title="확인 필요" items={result.needsCheck} />
       <Notes title="다시 확인 필요" items={result.stale} />

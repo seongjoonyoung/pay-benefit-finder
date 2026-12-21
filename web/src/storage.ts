@@ -73,13 +73,18 @@ export function resetDaily(wallet: Wallet): Wallet {
   );
 }
 
+/** 장바구니가 지갑의 오늘보다 지난 날의 것인지 */
+export function isStaleCart({ cart, walletDate }: StoredState): boolean {
+  return cart.lines.length > 0 && cart.date !== walletDate;
+}
+
 export function loadState(today: string): { state: StoredState; staleCart: boolean } {
   const stored = read(today);
   const state =
     stored.walletDate === today
       ? stored
       : { ...stored, walletDate: today, wallet: resetDaily(stored.wallet) };
-  return { state, staleCart: state.cart.lines.length > 0 && state.cart.date !== today };
+  return { state, staleCart: isStaleCart(state) };
 }
 
 export function saveState(state: StoredState): void {

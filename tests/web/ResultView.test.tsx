@@ -11,7 +11,7 @@ const event: CartLine = { name: '행사', category: 'event', amount: 3000 };
 const alcohol: CartLine = { name: '주류', category: 'alcohol', amount: 8000 };
 
 function show(lines: CartLine[], wallet: Wallet = testWallet(), today = '2026-12-21') {
-  render(<ResultView rules={rules} wallet={wallet} lines={lines} today={today} />);
+  render(<ResultView rules={rules} wallet={wallet} lines={lines} today={today} onPay={() => {}} />);
 }
 
 const plan = (name: string) => within(screen.getByRole('region', { name }));
