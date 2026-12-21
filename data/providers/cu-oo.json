@@ -1,6 +1,7 @@
 {
   "id": "cu-oo",
   "name": "오!오!혜택",
+  "checkoutLabel": "오!오!혜택(CU 앱)",
   "provider": "cu",
   "group": "payment",
   "store": {

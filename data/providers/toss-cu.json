@@ -1,6 +1,7 @@
 {
   "id": "toss-cu",
   "name": "토스",
+  "checkoutLabel": "토스페이",
   "provider": "toss",
   "group": "payment",
   "store": {
