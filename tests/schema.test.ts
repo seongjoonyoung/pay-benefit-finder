@@ -66,6 +66,20 @@ describe('ruleSchema', () => {
   });
 });
 
+describe('checkoutLabel', () => {
+  it('있으면 값을 유지한다', () => {
+    expect(parse({ ...base, checkoutLabel: 'T 바코드' }).checkoutLabel).toBe('T 바코드');
+  });
+
+  it('없어도 통과한다', () => {
+    expect(parse(base).checkoutLabel).toBeUndefined();
+  });
+
+  it('빈 문자열은 실패한다', () => {
+    expect(ruleSchema.safeParse({ ...base, checkoutLabel: '' }).success).toBe(false);
+  });
+});
+
 describe('validateRuleSet', () => {
   it('양쪽에 적힌 stacksWith는 통과한다', () => {
     expect(validateRuleSet([parse(base), parse(local)])).toEqual([]);

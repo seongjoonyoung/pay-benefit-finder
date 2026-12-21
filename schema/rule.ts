@@ -45,6 +45,8 @@ export const ruleSchema = z
   .strictObject({
     id: z.string().min(1),
     name: z.string().min(1).optional(),
+    /** 계산대에서 내밀 결제수단·바코드 이름. 화면 표시에만 쓴다. */
+    checkoutLabel: z.string().min(1).optional(),
     provider: z.string().min(1),
     group: z.enum(['membership', 'payment']),
     store: z.strictObject({ brand: z.string().min(1) }),
