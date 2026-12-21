@@ -1,6 +1,6 @@
 {
   "id": "toss-cu",
-  "name": "토스 CU 적립",
+  "name": "토스",
   "provider": "toss",
   "group": "payment",
   "store": {
