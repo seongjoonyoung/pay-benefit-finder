@@ -105,6 +105,25 @@ describe('옵션과 안내', () => {
     expect(best([event(8000)], {}, wallet).total).toBe(500);
   });
 
+  it('지역화폐 인센티브가 낮으면 T+굿딜이 1순위다', () => {
+    const wallet = testWallet({
+      ...tossUsed,
+      cu: { usedToday: true },
+      gg: { incentiveRate: 0.05 },
+    });
+    const plan = best([regular(5000)], {}, wallet);
+    expect(summarize(plan)).toEqual(['kakaopay-gooddeal+skt-cu-gold: regular5000']);
+    // T 500 + floor(4500 × 6%) 270
+    expect(plan.total).toBe(770);
+  });
+
+  it('굿딜은 행사상품과 주류에 적용되고, 주류는 확인 필요를 붙인다', () => {
+    const wallet = { kakaopay: { eligible: true } };
+    const result = findBestPayments([event(3000), alcohol(8000)], wallet, rules, { today });
+    expect(result.plans[0].total).toBe(660);
+    expect(result.needsCheck).toContain('카카오페이 굿딜: 주류 적용 여부');
+  });
+
   it('빈 장바구니는 결과가 없고, 11줄은 거절한다', () => {
     expect(findBestPayments([], testWallet(), rules, { today }).plans).toEqual([]);
     const many = Array.from({ length: 11 }, () => regular(1000));

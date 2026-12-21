@@ -25,7 +25,7 @@
     "maxTotal": null,
     "periodDays": null
   },
-  "stacksWith": ["gg-local-currency"],
+  "stacksWith": ["gg-local-currency", "kakaopay-gooddeal"],
   "valid": {
     "from": null,
     "to": null
