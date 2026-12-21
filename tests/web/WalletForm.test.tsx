@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
@@ -80,5 +80,12 @@ describe('WalletForm', () => {
     await user.click(kt.getByRole('checkbox', { name: '오늘 이미 사용함' }));
 
     expect(last()).toEqual({ kt: { grade: 'VVIP', activated: true, usedToday: true } });
+  });
+
+  it('다섯 자리 연도는 저장하지 않는다', async () => {
+    const { user, last } = setup();
+    await user.click(screen.getByRole('checkbox', { name: '토스 있음' }));
+    fireEvent.change(screen.getByLabelText('혜택 시작일'), { target: { value: '20261-12-01' } });
+    expect(last()).toEqual({ toss: {} });
   });
 });

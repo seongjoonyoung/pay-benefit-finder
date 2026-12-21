@@ -106,8 +106,14 @@ function FieldInput({
           <span>{field.label}</span>
           <input
             type="date"
+            max="9999-12-31"
             value={(value as string | undefined) ?? ''}
-            onChange={(event) => onChange(event.target.value || undefined)}
+            onChange={(event) => {
+              // 다섯 자리 연도는 저장 형식에 맞지 않아 다음에 열 때 지갑을 못 읽는다.
+              const date = event.target.value;
+              if (date === '') onChange(undefined);
+              else if (/^\d{4}-/.test(date)) onChange(date);
+            }}
           />
         </label>
       );
