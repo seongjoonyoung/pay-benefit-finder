@@ -73,7 +73,9 @@ describe('App', () => {
 
     expect(stored().cart.lines).toEqual([line]);
     expect(stored().wallet).toEqual(testWallet());
-    expect(screen.getByRole('region', { name: '1순위' })).toHaveTextContent('토스페이');
+    expect(screen.getByRole('region', { name: '1순위' })).toHaveTextContent(
+      '토스 페이스페이(얼굴 결제)',
+    );
     expect(screen.queryByRole('button', { name: '되돌리기' })).not.toBeInTheDocument();
 
     await user.click(tab('장바구니'));

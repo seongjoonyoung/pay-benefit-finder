@@ -21,13 +21,17 @@ describe('ResultView', () => {
     show([regular]);
 
     const first = plan('1순위');
-    expect(first.getByText('결제 1: 일반 5,000원 → 토스페이')).toBeInTheDocument();
+    expect(
+      first.getByText('결제 1: 일반 5,000원 → 토스 페이스페이(얼굴 결제)'),
+    ).toBeInTheDocument();
     expect(first.getByText('총이득 1,000원')).toBeInTheDocument();
     expect(first.getByText('즉시할인 0원 · 적립 1,000원')).toBeInTheDocument();
     expect(first.getByText('오늘 토스 1회를 사용해요')).toBeInTheDocument();
 
     const second = plan('2순위');
-    expect(second.getByText('결제 1: 일반 5,000원 → T 바코드 + 경기지역화폐')).toBeInTheDocument();
+    expect(
+      second.getByText('결제 1: 일반 5,000원 → T 바코드 + 경기지역화폐 카드로 결제'),
+    ).toBeInTheDocument();
     expect(second.getByText('총이득 909원')).toBeInTheDocument();
     expect(second.getByText('즉시할인 909원 · 적립 0원')).toBeInTheDocument();
   });
@@ -57,7 +61,9 @@ describe('ResultView', () => {
 
   it('혜택이 0원인 멤버십은 안내하지 않는다', () => {
     show([alcohol], testWallet(tossUsed));
-    expect(plan('1순위').getByText('결제 1: 주류 8,000원 → 경기지역화폐')).toBeInTheDocument();
+    expect(
+      plan('1순위').getByText('결제 1: 주류 8,000원 → 경기지역화폐 카드로 결제'),
+    ).toBeInTheDocument();
   });
 
   it('미리 할 일을 보여준다', () => {

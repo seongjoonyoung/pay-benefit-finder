@@ -1,7 +1,7 @@
 {
   "id": "gg-local-currency",
   "name": "경기지역화폐",
-  "checkoutLabel": "경기지역화폐",
+  "checkoutLabel": "경기지역화폐 카드로 결제",
   "provider": "gg",
   "group": "payment",
   "store": {

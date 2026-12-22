@@ -15,7 +15,7 @@ export const STATUS_LABEL: Record<Rule['status'], string> = {
   unverified: '추정',
 };
 
-/** "결제 1: 일반 4,000원 → T 바코드 + 경기지역화폐". 실제 혜택이 있는 규칙만, 멤버십부터 적는다. */
+/** "결제 1: 일반 4,000원 → T 바코드 + 경기지역화폐 카드로 결제". 실제 혜택이 있는 규칙만, 멤버십부터 적는다. */
 export function paymentText(payment: Payment, index: number, rules: Rule[]): string {
   const applied = new Set(payment.benefits.map((b) => b.ruleId));
   const methods = rules

@@ -1,7 +1,7 @@
 {
   "id": "toss-cu",
   "name": "토스",
-  "checkoutLabel": "토스페이",
+  "checkoutLabel": "토스 페이스페이(얼굴 결제)",
   "provider": "toss",
   "group": "payment",
   "store": {
