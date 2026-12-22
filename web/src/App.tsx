@@ -6,6 +6,7 @@ import { applyPayment } from './applyPayment';
 import { CartEditor } from './components/CartEditor';
 import { ResultView } from './components/ResultView';
 import { WalletForm } from './components/WalletForm';
+import { monthDay } from './format';
 import { rules as defaultRules } from './rules';
 import { isStaleCart, loadState, resetDaily, saveState, type StoredState } from './storage';
 import { seoulToday } from './today';
@@ -115,7 +116,7 @@ export function App({ rules = defaultRules }: { rules?: Rule[] }) {
 
       {isStaleCart(state) && (
         <div role="alertdialog" aria-labelledby="stale-title" className="card notice">
-          <p id="stale-title">어제 장바구니가 있어요. 비울까요?</p>
+          <p id="stale-title">{monthDay(state.cart.date)} 장바구니가 있어요. 비울까요?</p>
           <button type="button" onClick={() => setLines([])}>
             비우기
           </button>

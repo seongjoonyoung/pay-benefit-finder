@@ -17,12 +17,12 @@ beforeEach(() => {
 const stored = (): StoredState => JSON.parse(localStorage.getItem(STORAGE_KEY)!);
 const line = { name: '일반', category: 'regular' as const, amount: 5000 };
 
-function seed(lines = [line]) {
+function seed(lines = [line], cartDate = '2026-12-21') {
   saveState({
     version: 1,
     walletDate: '2026-12-21',
     wallet: testWallet(),
-    cart: { date: '2026-12-21', lines },
+    cart: { date: cartDate, lines },
   });
 }
 
@@ -106,8 +106,8 @@ describe('App', () => {
     expect(screen.queryByRole('button', { name: '되돌리기' })).not.toBeInTheDocument();
   });
 
-  describe('어제 장바구니', () => {
-    const question = '어제 장바구니가 있어요. 비울까요?';
+  describe('지난 장바구니', () => {
+    const question = '12월 21일 장바구니가 있어요. 비울까요?';
 
     function openNextDay() {
       seed();
@@ -130,6 +130,15 @@ describe('App', () => {
       expect(stored().cart).toEqual({ date: '2026-12-22', lines: [line] });
       expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
       expect(loadState('2026-12-22').staleCart).toBe(false);
+    });
+
+    it('며칠 지난 장바구니는 그 날짜로 묻고, 한 자리 월·일은 0 없이 쓴다', () => {
+      seed([line], '2026-12-09');
+      vi.setSystemTime(nextDay);
+      render(<App />);
+      expect(
+        screen.getByRole('alertdialog', { name: '12월 9일 장바구니가 있어요. 비울까요?' }),
+      ).toBeInTheDocument();
     });
 
     it('같은 날에는 묻지 않는다', () => {

@@ -7,6 +7,12 @@ export const CATEGORY_LABEL: Record<Category, string> = {
   alcohol: '주류',
 };
 
+/** "2026-12-09" → "12월 9일" */
+export function monthDay(date: string): string {
+  const [, month, day] = date.split('-').map(Number);
+  return `${month}월 ${day}일`;
+}
+
 export const won = (amount: number) => `${amount.toLocaleString('ko-KR')}원`;
 
 export const STATUS_LABEL: Record<Rule['status'], string> = {
