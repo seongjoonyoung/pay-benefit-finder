@@ -4,6 +4,7 @@ import type { CartLine, Payment, Plan } from '../../../engine/types';
 import type { Rule } from '../../../schema/rule';
 import type { Wallet } from '../../../schema/wallet';
 import { paymentText, STATUS_LABEL, won } from '../format';
+import { walletHints } from '../walletHints';
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   const id = useId();
@@ -103,7 +104,10 @@ export function ResultView({ rules, wallet, lines, today, onPay }: Props) {
       {result.plans.map((plan, index) => (
         <PlanCard key={index} title={`${index + 1}순위`} plan={plan} rules={rules} onPay={onPay} />
       ))}
-      <Notes title="확인 필요" items={result.needsCheck} />
+      <Notes
+        title="확인 필요"
+        items={[...result.needsCheck, ...walletHints(rules, wallet, lines)]}
+      />
       <Notes title="다시 확인 필요" items={result.stale} />
       <Notes title="확인되면 더 받을 수 있는 조합" items={result.potential} />
       {used.length > 0 && (

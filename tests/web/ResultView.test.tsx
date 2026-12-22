@@ -77,4 +77,45 @@ describe('ResultView', () => {
     show([]);
     expect(screen.getByText(/장바구니에 품목을 넣으면/)).toBeInTheDocument();
   });
+
+  describe('T 유형·등급 안내', () => {
+    const hint = 'T 유형·등급을 설정하면 일반 상품에서 더 받을 수 있어요';
+    const withSkt = (skt: Wallet[string]) => testWallet({ skt });
+
+    it.each([
+      ['유형이 모름', { grade: 'GOLD', usedToday: false }],
+      ['등급이 없음', { variant: 'discount', usedToday: false }],
+      ['둘 다 없음', {}],
+    ])('%s이면 확인 필요에 보여준다', (_name, skt) => {
+      show([regular], withSkt(skt));
+      expect(plan('확인 필요').getByText(hint)).toBeInTheDocument();
+    });
+
+    it('유형과 등급이 모두 있으면 보여주지 않는다', () => {
+      show([regular]);
+      expect(screen.queryByText(hint)).not.toBeInTheDocument();
+    });
+
+    it('"그 외 등급"처럼 직접 고른 값이면 보여주지 않는다', () => {
+      show([regular], withSkt({ grade: 'other', variant: 'accrual' }));
+      expect(screen.queryByText(hint)).not.toBeInTheDocument();
+    });
+
+    it('T멤버십을 지갑에 넣지 않았으면 보여주지 않는다', () => {
+      const wallet = testWallet();
+      delete wallet.skt;
+      show([regular], wallet);
+      expect(screen.queryByText(hint)).not.toBeInTheDocument();
+    });
+
+    it('일반 상품이 없으면 보여주지 않는다', () => {
+      show([event, alcohol], withSkt({}));
+      expect(screen.queryByText(hint)).not.toBeInTheDocument();
+    });
+
+    it('엔진의 확인 필요가 없어도 이 안내만으로 영역이 생긴다', () => {
+      show([regular], withSkt({}));
+      expect(plan('확인 필요').getByText(hint)).toBeInTheDocument();
+    });
+  });
 });

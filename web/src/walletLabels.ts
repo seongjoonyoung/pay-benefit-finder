@@ -2,6 +2,8 @@ import type { BenefitState } from '../../schema/wallet';
 
 export interface ProviderLabels {
   title?: string;
+  /** 등급·유형을 안 정했을 때 결과의 '확인 필요'에 보일 안내 */
+  unsetHint?: string;
   fields?: Partial<
     Record<keyof BenefitState, { label?: string; options?: Record<string, string> }>
   >;
@@ -14,6 +16,7 @@ export interface ProviderLabels {
 export const walletLabels: Record<string, ProviderLabels> = {
   skt: {
     title: 'T멤버십',
+    unsetHint: 'T 유형·등급을 설정하면 일반 상품에서 더 받을 수 있어요',
     fields: { variant: { options: { discount: '할인형', accrual: '적립형' } } },
   },
   cu: { title: '오!오!혜택' },
