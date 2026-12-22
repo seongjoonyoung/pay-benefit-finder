@@ -1,6 +1,7 @@
 {
   "id": "skt-cu-gold",
   "name": "T멤버십",
+  "checkoutLabel": "T 바코드",
   "provider": "skt",
   "group": "membership",
   "store": {

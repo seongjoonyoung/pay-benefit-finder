@@ -1,6 +1,7 @@
 {
   "id": "kakaopay-gooddeal",
   "name": "카카오페이 굿딜",
+  "checkoutLabel": "카카오페이 굿딜로 결제",
   "provider": "kakaopay",
   "group": "payment",
   "store": {
